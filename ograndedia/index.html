@@ -670,6 +670,61 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
   .retratos .selo{margin-top:-46px}
 }
 
+/* ---- barra de progresso: pombinho inteiro ---- */
+.progress{height:3px}
+.progress .flyer{top:2px;width:24px;height:18px}
+
+/* ---- espaço antes do "Escuta" ---- */
+.pilares{margin-top:14px}
+.sobre-grid{align-items:start}
+
+/* ---- contato: botões e opção de simulação ---- */
+.contato-grid{align-items:center}
+.contato-acoes{display:flex;flex-direction:column;gap:14px;max-width:420px;width:100%;justify-self:center}
+.btn-grande{min-height:56px;font-size:.95rem;width:100%}
+.btn .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.btn:hover .ic{transform:none}
+.sim-toggle{display:flex;align-items:center;gap:14px;margin-top:10px;padding:18px 20px;border:1px solid var(--bege-200);border-radius:16px;background:var(--branco);cursor:pointer;transition:border-color .3s,background .3s;font-size:.98rem;color:var(--texto)}
+.sim-toggle:hover{border-color:var(--bege-500);background:var(--bege-50)}
+.sim-toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.sim-toggle .caixa{flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--bege-500);display:grid;place-items:center;background:var(--branco);transition:background .25s}
+.sim-toggle .caixa svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .3s}
+.sim-toggle input:checked+.caixa{background:var(--bege-500)}
+.sim-toggle input:checked+.caixa svg{stroke-dashoffset:0}
+.sim-toggle input:focus-visible+.caixa{outline:2px solid var(--bege-500);outline-offset:3px}
+
+/* ---- pop-up ---- */
+body.modal-on{overflow:hidden}
+.modal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal-fundo{position:absolute;inset:0;background:rgba(74,70,67,.38);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .4s}
+.modal-caixa{position:relative;width:min(640px,100%);max-height:calc(100svh - 40px);overflow-y:auto;overscroll-behavior:contain;background:var(--branco);border-radius:24px;padding:34px clamp(22px,4vw,40px) 30px;box-shadow:0 30px 80px -30px rgba(74,70,67,.5);transform:translateY(30px) scale(.94);opacity:0;clip-path:inset(0 0 100% 0 round 24px);transition:transform .5s cubic-bezier(.2,.9,.3,1.1),opacity .35s,clip-path .55s cubic-bezier(.6,0,.2,1)}
+.modal.aberto .modal-fundo{opacity:1}
+.modal.aberto .modal-caixa{transform:none;opacity:1;clip-path:inset(0 0 0 0 round 24px)}
+.modal-caixa h3{font-size:clamp(1.7rem,4vw,2.2rem);margin:4px 0 22px}
+.modal-x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--bege-200);background:var(--branco)}
+.modal-x span{position:absolute;left:50%;top:50%;width:16px;height:1.5px;background:var(--texto);transform:translate(-50%,-50%) rotate(45deg)}
+.modal-x span+span{transform:translate(-50%,-50%) rotate(-45deg)}
+.modal-x:hover{background:var(--bege-100)}
+
+/* ---- campos com título em cima ---- */
+.modal .campos{display:grid;grid-template-columns:1fr 1fr;gap:18px 18px}
+.modal .campo{display:flex;flex-direction:column;gap:6px}
+.modal .campo.full{grid-column:1/-1}
+.modal .campo label{position:static!important;font-family:var(--sans);font-size:.7rem!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--texto-suave);opacity:1!important;pointer-events:auto}
+.modal .campo input,.modal .campo select,.modal .campo textarea{width:100%;font-family:var(--sans);font-size:16px;color:var(--texto);background:var(--bege-50);border:1px solid var(--bege-200);border-radius:12px;padding:12px 14px;outline:none;transition:border-color .25s,background .25s;appearance:none;-webkit-appearance:none}
+.modal .campo select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A58866' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px;padding-right:38px}
+.modal .campo select:invalid{color:var(--texto-suave)}
+.modal .campo input:focus,.modal .campo select:focus,.modal .campo textarea:focus{border-color:var(--bege-500);background:var(--branco)}
+.modal .campo textarea{resize:vertical;min-height:90px}
+.modal form .btn{margin-top:22px;width:100%}
+@media (max-width:640px){
+  .modal{padding:12px;align-items:end}
+  .modal-caixa{max-height:calc(100svh - 24px);border-radius:22px;padding:28px 20px 22px}
+  .modal .campos{grid-template-columns:1fr;gap:14px}
+  .contato-acoes{max-width:none}
+}
+
 </style>
 </head>
 <body class="travado">
@@ -854,20 +909,16 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
         <div class="cer-txt"><span class="num">02</span><h3 class="display">Ecumênica</h3><p>Para famílias de crenças diferentes que querem fé e espiritualidade sem excluir ninguém.</p><ul><li>Bênçãos e leituras</li><li>Respeito a todas as tradições</li><li>Momento de oração opcional</li></ul></div>
       </article>
       <article class="cer">
-        <div class="cer-ico"><svg viewBox="0 0 84 84"><path d="M10 66l22-34 14 20 10-12 18 26z"/><circle cx="60" cy="20" r="7"/></svg></div>
-        <div class="cer-txt"><span class="num">03</span><h3 class="display">Elopement &amp; mini wedding</h3><p>Só vocês dois, ou poucas pessoas queridas, num lugar especial — praia, sítio, mirante.</p><ul><li>Cerimônia intimista</li><li>Deslocamento sob consulta</li><li>Ideal para destination wedding</li></ul></div>
-      </article>
-      <article class="cer">
         <div class="cer-ico"><svg viewBox="0 0 84 84"><path d="M42 26C38 14 18 16 18 32c0 14 16 24 24 30 8-6 24-16 24-30 0-16-20-18-24-6z"/><path d="M14 70h56"/></svg></div>
-        <div class="cer-txt"><span class="num">04</span><h3 class="display">Renovação de votos</h3><p>Bodas, recomeços ou só vontade de dizer tudo de novo — agora com filhos e netos assistindo.</p><ul><li>Linha do tempo do casal</li><li>Participação da família</li><li>Novos votos</li></ul></div>
+        <div class="cer-txt"><span class="num">03</span><h3 class="display">Renovação de votos</h3><p>Bodas, recomeços ou só vontade de dizer tudo de novo — agora com filhos e netos assistindo.</p><ul><li>Linha do tempo do casal</li><li>Participação da família</li><li>Novos votos</li></ul></div>
       </article>
       <article class="cer">
         <div class="cer-ico"><svg viewBox="0 0 84 84"><path d="M14 22h36v24H30l-10 8v-8h-6z"/><path d="M56 34h14v22h-6v8l-10-8H40v-6"/></svg></div>
-        <div class="cer-txt"><span class="num">05</span><h3 class="display">Bilíngue</h3><p>Para casais e convidados de países diferentes: todo mundo entende e todo mundo se emociona.</p><ul><li>Roteiro em dois idiomas</li><li>Votos traduzidos</li><li>Material impresso para convidados</li></ul></div>
+        <div class="cer-txt"><span class="num">04</span><h3 class="display">Bilíngue</h3><p>Para casais e convidados de países diferentes: todo mundo entende e todo mundo se emociona.</p><ul><li>Roteiro em dois idiomas</li><li>Votos traduzidos</li><li>Material impresso para convidados</li></ul></div>
       </article>
       <article class="cer">
         <div class="cer-ico"><svg viewBox="0 0 84 84"><path d="M30 30C27 21 12 22 12 34c0 10 12 18 18 22 6-4 18-12 18-22 0-12-15-13-18-4z"/><path d="M54 30c-3-9-18-8-18 4 0 10 12 18 18 22 6-4 18-12 18-22 0-12-15-13-18-4z"/></svg></div>
-        <div class="cer-txt"><span class="num">06</span><h3 class="display">Todas as formas de amor</h3><p>Celebramos todos os casais, com linguagem inclusiva e um roteiro que respeita quem vocês são.</p><ul><li>Linguagem inclusiva</li><li>Rituais personalizados</li><li>Acolhimento das famílias</li></ul></div>
+        <div class="cer-txt"><span class="num">05</span><h3 class="display">Todas as formas de amor</h3><p>Celebramos todos os casais, com linguagem inclusiva e um roteiro que respeita quem vocês são.</p><ul><li>Linguagem inclusiva</li><li>Rituais personalizados</li><li>Acolhimento das famílias</li></ul></div>
       </article>
     </div>
   </div>
@@ -879,7 +930,7 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow">Como funciona</p>
-      <h2 class="display">Do primeiro “oi” ao “pode beijar”</h2>
+      <h2 class="display">Do primeiro “oi” ao “eu vos declaro”</h2>
       <svg class="ornamento" viewBox="0 0 180 30"><path d="M5,15 C30,0 50,30 75,15 M175,15 C150,0 130,30 105,15"/><circle cx="90" cy="15" r="4"/></svg>
     </div>
     <div class="linha-tempo" id="linhaTempo">
@@ -974,31 +1025,21 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
         <div class="env-aba"></div>
         <svg class="selo-cera" viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" fill="#F1E8DC"/><use href="#coracao" x="15" y="16" width="24" height="22" fill="#C9AC86"/></svg>
       </div>
-      <div class="canais reveal">
-        <a class="canal" href="#" onclick="return false"><i><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></i>WhatsApp · (00) 00000-0000</a>
-        <a class="canal" href="#" onclick="return false"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></i>@ograndedia</a>
-        <a class="canal" href="#" onclick="return false"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i>contato@ograndedia.com.br</a>
-      </div>
     </div>
-    <div class="form reveal d2">
-      <form id="formulario" novalidate>
-        <div class="campos">
-          <div class="campo"><input id="f1" placeholder=" " required><label for="f1">Nome 1</label><span class="linha"></span></div>
-          <div class="campo"><input id="f2" placeholder=" " required><label for="f2">Nome 2</label><span class="linha"></span></div>
-          <div class="campo"><input id="f3" type="date" placeholder=" "><label for="f3" style="top:2px;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;opacity:.85">Data do casamento</label><span class="linha"></span></div>
-          <div class="campo"><input id="f4" placeholder=" "><label for="f4">Cidade / local</label><span class="linha"></span></div>
-          <div class="campo"><select id="f5"><option>Simbólica</option><option>Ecumênica</option><option>Elopement / mini wedding</option><option>Renovação de votos</option><option>Bilíngue</option><option>Ainda não sei</option></select><label for="f5">Tipo de cerimônia</label><span class="linha"></span></div>
-          <div class="campo"><input id="f6" type="number" min="0" placeholder=" "><label for="f6">Nº de convidados</label><span class="linha"></span></div>
-          <div class="campo full"><input id="f7" placeholder=" " type="tel"><label for="f7">WhatsApp</label><span class="linha"></span></div>
-          <div class="campo full"><textarea id="f8" placeholder=" "></textarea><label for="f8">Conte um pouco da história de vocês</label><span class="linha"></span></div>
-        </div>
-        <button class="btn cheio" type="submit">Enviar convite <svg><use href="#seta"/></svg></button>
-      </form>
-      <div class="obrigado" id="obrigado">
-        <svg viewBox="0 0 400 300"><use href="#coracao" x="90" y="40" width="220" height="200" fill="#F1E8DC"/><use href="#ave" x="70" y="110" width="140" height="105" fill="#C9AC86" style="color:#C9AC86"/><g transform="translate(330,110) scale(-1,1)"><use href="#ave" width="140" height="105" fill="#C9AC86" style="color:#C9AC86"/></g></svg>
-        <h3 class="display">Recebemos!</h3>
-        <p>Obrigado por nos contar sua história. <br><em>(Site de teste: o envio ainda não está conectado.)</em></p>
-      </div>
+    <div class="contato-acoes">
+      <a class="btn cheio btn-grande" id="btnWhats" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9.5 9.5c.3 1.6 1.6 3.4 3.6 4.4l1.1-1.1 1.8.7-.4 1.7c-3.4.2-7-3.3-6.8-6.8l1.7-.4.7 1.8z"/></svg>
+        Falar no WhatsApp
+      </a>
+      <a class="btn btn-grande" id="btnInsta" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" class="ic"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg>
+        Seguir no Instagram
+      </a>
+      <label class="sim-toggle">
+        <input type="checkbox" id="querSim">
+        <span class="caixa" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+        <span class="sim-txt">Desejo fazer uma simulação da cerimônia</span>
+      </label>
     </div>
   </div>
 </section>
@@ -1015,6 +1056,35 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
   <div class="wrap copy"><span>© 2026 O Grande Dia · Celebrantes de casamento</span><span>Feito com ♥ para o seu sim</span></div>
 </footer>
 
+</div>
+
+<!-- ========== Simulação (pop-up) ========== -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTit" hidden>
+  <div class="modal-fundo" data-fechar></div>
+  <div class="modal-caixa" data-lenis-prevent>
+    <button class="modal-x" type="button" data-fechar aria-label="Fechar"><span></span><span></span></button>
+    <p class="eyebrow">Simulação</p>
+    <h3 class="display" id="modalTit">Conte sobre o grande dia</h3>
+    <form id="formulario" novalidate>
+      <div class="campos">
+        <div class="campo"><label for="f1">Nome 1</label><input id="f1" required autocomplete="off"></div>
+        <div class="campo"><label for="f2">Nome 2</label><input id="f2" required autocomplete="off"></div>
+        <div class="campo"><label for="f3">Data do casamento</label><input id="f3" type="date"></div>
+        <div class="campo"><label for="f4">Cidade / local</label><input id="f4"></div>
+        <div class="campo"><label for="f5">Tipo de cerimônia</label>
+          <select id="f5" required><option value="" selected disabled>Selecione</option><option>Simbólica</option><option>Ecumênica</option><option>Renovação de votos</option><option>Bilíngue</option><option>Todas as formas de amor</option><option>Ainda não sei</option></select></div>
+        <div class="campo"><label for="f6">Nº de convidados</label><input id="f6" type="number" min="0" inputmode="numeric"></div>
+        <div class="campo full"><label for="f7">WhatsApp</label><input id="f7" type="tel" inputmode="tel"></div>
+        <div class="campo full"><label for="f8">Conte um pouco da história de vocês</label><textarea id="f8" rows="3"></textarea></div>
+      </div>
+      <button class="btn cheio" type="submit">Enviar <svg><use href="#seta"/></svg></button>
+    </form>
+    <div class="obrigado" id="obrigado">
+      <svg viewBox="0 0 400 300"><use href="#coracao" x="90" y="40" width="220" height="200" fill="#F1E8DC"/><use href="#ave" x="70" y="110" width="140" height="105" fill="#C9AC86" style="color:#C9AC86"/><g transform="translate(330,110) scale(-1,1)"><use href="#ave" width="140" height="105" fill="#C9AC86" style="color:#C9AC86"/></g></svg>
+      <h3 class="display">Recebemos!</h3>
+      <p>Obrigado por nos contar sua história. Em breve falaremos com vocês.</p>
+    </div>
+  </div>
 </div>
 
 <a class="flutuante" id="flutuante" href="#contato" aria-label="Falar conosco">
@@ -1088,6 +1158,27 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
       body.appendChild(el); requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${Math.random()*90-45}deg)`;el.style.opacity=0;}));
       setTimeout(()=>el.remove(),1300); }
   }
+  /* Links de contato (troque pelos endereços reais) */
+  const WHATSAPP = 'https://wa.me/5500000000000';
+  const INSTAGRAM = 'https://www.instagram.com/ograndedia';
+  $('#btnWhats').href = WHATSAPP; $('#btnInsta').href = INSTAGRAM;
+
+  /* Pop-up da simulação */
+  const modal = $('#modal'), querSim = $('#querSim');
+  function abrirModal(){
+    modal.hidden = false; requestAnimationFrame(() => modal.classList.add('aberto'));
+    body.classList.add('modal-on'); if (lenisRef) lenisRef.stop();
+    setTimeout(() => $('#f1').focus({ preventScroll: true }), 450);
+  }
+  function fecharModal(){
+    modal.classList.remove('aberto'); querSim.checked = false;
+    body.classList.remove('modal-on'); if (lenisRef && body.classList.contains('pronto')) lenisRef.start();
+    setTimeout(() => { modal.hidden = true; }, 450);
+  }
+  querSim.addEventListener('change', () => querSim.checked ? abrirModal() : fecharModal());
+  modal.querySelectorAll('[data-fechar]').forEach(b => b.addEventListener('click', fecharModal));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) fecharModal(); });
+
   $('#formulario').addEventListener('submit', e => {
     e.preventDefault(); const f1=$('#f1'), f2=$('#f2');
     if(!f1.value.trim()||!f2.value.trim()){ (f1.value.trim()?f2:f1).focus(); return; }
@@ -1230,7 +1321,8 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
       .from('.retrato.r2', { x: M ? 0 : 60, y: M ? 40 : 0, opacity: 0 }, .05)
       .from('.retratos .selo', { scale: 0 }, .3)
       .from('.sobre-txt > p, .sobre-txt > .eyebrow', { x: M ? 0 : 90, y: M ? 30 : 0, opacity: 0, stagger: .1 }, .1)
-      .from('.pilar', { y: 60, opacity: 0, stagger: .08 }, .3);
+      ;
+    gsap.from('.pilar', { y: 30, opacity: 0, stagger: .08, ease: 'none', scrollTrigger: { trigger: '.pilares', start: 'top 95%', end: 'top 75%', scrub: 1 } });
     gsap.to('.retratos .selo', { rotation: 360, ease: 'none', scrollTrigger: { trigger: '.sobre', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.to('.retrato .arco img', { yPercent: -4, ease: 'none', scrollTrigger: { trigger: '.sobre', start: 'top bottom', end: 'bottom top', scrub: true } });
 
@@ -1300,8 +1392,6 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
       .set('.env-aba', { zIndex: 1 }, .62)
       .set('.carta', { zIndex: 3 }, .62)
       .to('.carta', { yPercent: -62, rotation: -3, duration: .5, ease: 'back.out(1.6)' }, .65);
-    gsap.from('.form', { x: M ? 0 : 160, y: M ? 50 : 0, rotation: M ? 0 : 6, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.contato', start: 'top 80%', end: 'top 25%', scrub: 1 } });
-    gsap.from('.canal', { y: 60, opacity: 0, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.canais', start: 'top 95%', end: 'top 65%', scrub: 1 } });
 
     // RODAPÉ
 
