@@ -658,6 +658,18 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
   .linha-tempo{padding-right:4px}
 }
 
+/* ---- fotos dos celebrantes ---- */
+.retrato .arco,.retrato.r2 .arco{background:#fff;border:1px solid var(--bege-200)}
+.retrato .arco img{position:absolute;inset:0;width:100%;height:108%;object-fit:cover;object-position:50% 0;display:block}
+.nome-cel{position:absolute;left:0;right:0;bottom:-38px;text-align:center;font-family:var(--display);font-size:1.25rem;color:var(--bege-700);line-height:1.2}
+.retratos{padding-bottom:110px}
+.retratos .selo{top:42%;bottom:auto;margin-top:-55px}
+@media (max-width:640px){
+  .nome-cel{font-size:1.05rem;bottom:-32px}
+  .retratos{padding-bottom:96px}
+  .retratos .selo{margin-top:-46px}
+}
+
 </style>
 </head>
 <body class="travado">
@@ -793,11 +805,13 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
     <div class="retratos">
       <div class="retrato r1">
         <div class="moldura"></div>
-        <div class="arco"><svg viewBox="0 0 200 150" style="color:#FFFFFF"><use href="#ave" fill="#FFFFFF"/></svg><small>Celebrante 1</small></div>
+        <div class="arco"><img src="img/andresa.jpg" alt="Andresa Pedrosa, celebrante" width="900" height="1200" loading="lazy"></div>
+        <p class="nome-cel">Andresa Pedrosa</p>
       </div>
       <div class="retrato r2">
         <div class="moldura"></div>
-        <div class="arco"><svg viewBox="0 0 200 150" style="color:#FFFFFF;transform:scaleX(-1)"><use href="#ave" fill="#FFFFFF"/></svg><small>Celebrante 2</small></div>
+        <div class="arco"><img src="img/querino.jpg" alt="Querino Neto, celebrante" width="900" height="1200" loading="lazy"></div>
+        <p class="nome-cel">Querino Neto</p>
       </div>
       <svg class="selo" viewBox="0 0 140 140" aria-hidden="true">
         <defs><path id="circ" d="M70,70 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs>
@@ -1210,7 +1224,7 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
     // Quem celebra
     const so = gsap.timeline({ scrollTrigger: { trigger: '.sobre', start: 'top 80%', end: 'center 50%', scrub: 1 } });
     so.fromTo('.retrato .arco', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out' }, 0)
-      .from('.retrato .arco svg', { scale: .3, y: 120, rotation: -30 }, .1)
+      .from('.retrato .arco img', { scale: 1.18 }, 0)
       .from('.retrato .moldura', { scale: .6, rotation: -12, opacity: 0 }, 0)
       .from('.retrato.r1', { x: M ? 0 : -60, y: M ? 40 : 0, opacity: 0 }, 0)
       .from('.retrato.r2', { x: M ? 0 : 60, y: M ? 40 : 0, opacity: 0 }, .05)
@@ -1218,7 +1232,7 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
       .from('.sobre-txt > p, .sobre-txt > .eyebrow', { x: M ? 0 : 90, y: M ? 30 : 0, opacity: 0, stagger: .1 }, .1)
       .from('.pilar', { y: 60, opacity: 0, stagger: .08 }, .3);
     gsap.to('.retratos .selo', { rotation: 360, ease: 'none', scrollTrigger: { trigger: '.sobre', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.to('.retrato .arco svg', { y: -50, ease: 'none', scrollTrigger: { trigger: '.sobre', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.to('.retrato .arco img', { yPercent: -4, ease: 'none', scrollTrigger: { trigger: '.sobre', start: 'top bottom', end: 'bottom top', scrub: true } });
 
     // COMO FUNCIONA: trilho se desenha e o pombinho percorre as etapas
     const lt = $('#linhaTempo'), cheio = $('#trilhoCheio');
