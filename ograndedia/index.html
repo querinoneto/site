@@ -727,6 +727,42 @@ body.modal-on{overflow:hidden}
 
 .pola .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pola .foto{background:var(--bege-100)!important}
+/* ---- fundo creme quase branco ---- */
+:root{--fundo:#FFFCF6;--fundo-alt:#FBF6EE}
+html{background:#F8F3EC}
+body,.hero,.sobre,#momentos,#como,#duvidas,#loader,.menu-mob{background:var(--fundo)}
+.cerimonias,.depo,.contato{background:var(--fundo-alt)}
+nav.scrolled{background:rgba(255,252,246,.93)}
+
+/* ---- perguntas frequentes mais compactas ---- */
+.faq{max-width:760px}
+.q button{padding:16px 0;font-family:var(--sans);font-size:1rem;font-weight:500;color:#1E1B18!important;gap:16px;line-height:1.4}
+.q .mais{width:28px;height:28px}
+.q .mais::before,.q .mais::after{width:11px}
+.q .r p{padding:0 44px 16px 0;font-size:.95rem}
+
+/* ---- botão de simulação ---- */
+.sim-btn{display:flex;align-items:center;gap:14px;width:100%;margin-top:6px;padding:12px 18px 12px 12px;border:1.5px solid var(--bege-300);border-radius:999px;background:var(--branco);color:var(--texto);text-align:left;cursor:pointer;transition:border-color .3s,box-shadow .3s,transform .15s}
+.sim-btn:hover{border-color:var(--bege-500);box-shadow:0 10px 24px -14px rgba(201,172,134,.7)}
+.sim-btn:active{transform:scale(.98)}
+.sim-btn:focus-visible{outline:2px solid var(--bege-500);outline-offset:3px}
+.sim-logo{flex:none;width:52px;height:52px;border-radius:50%;background:var(--bege-50);border:1px solid var(--bege-200);display:grid;place-items:center}
+.sim-logo svg{width:42px;height:32px}
+.sim-btn:hover .sim-logo svg{animation:pulse 1.6s ease-in-out infinite}
+.sim-txt{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.sim-txt b{font-weight:500;font-size:1rem}
+.sim-txt small{font-size:.8rem;color:var(--texto-suave)}
+.sim-seta{flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#EBDCC6,#D3BC9E);display:grid;place-items:center;color:#3F3B37;transition:transform .3s}
+.sim-seta svg{width:16px;height:16px}
+.sim-btn:hover .sim-seta{transform:translateX(3px)}
+
+/* ---- rodapé só com os créditos ---- */
+footer{border-top:1px solid var(--bege-200)}
+footer .copy{padding:18px 0!important;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+@media (max-width:640px){
+  footer .copy{flex-direction:column;align-items:flex-start;padding:16px 0 18px!important}
+}
+
 </style>
 </head>
 <body class="travado">
@@ -1036,24 +1072,17 @@ body.modal-on{overflow:hidden}
         <svg viewBox="0 0 24 24" class="ic"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg>
         Seguir no Instagram
       </a>
-      <label class="sim-toggle">
-        <input type="checkbox" id="querSim">
-        <span class="caixa" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
-        <span class="sim-txt">Desejo fazer uma simulação da cerimônia</span>
-      </label>
+      <button type="button" class="sim-btn" id="querSim" aria-haspopup="dialog">
+        <span class="sim-logo" aria-hidden="true"><svg viewBox="0 0 400 300"><use href="#coracao" x="90" y="40" width="220" height="200" fill="#F1E8DC"/><use href="#ave" x="70" y="110" width="140" height="105" fill="#C9AC86" style="color:#C9AC86"/><g transform="translate(330,110) scale(-1,1)"><use href="#ave" width="140" height="105" fill="#C9AC86" style="color:#C9AC86"/></g></svg></span>
+        <span class="sim-txt"><b>Quero fazer uma simulação</b><small>Conte sobre o grande dia de vocês</small></span>
+        <span class="sim-seta" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#seta"/></svg></span>
+      </button>
     </div>
   </div>
 </section>
 
 <!-- ========== Rodapé ========== -->
 <footer>
-  <div class="wrap rod">
-    <a href="#inicio" class="marca">
-      <svg viewBox="0 0 400 300"><use href="#coracao" x="90" y="40" width="220" height="200" fill="#F1E8DC" opacity=".4"/><use href="#ave" x="70" y="110" width="140" height="105" fill="#C9AC86" style="color:#C9AC86"/><g transform="translate(330,110) scale(-1,1)"><use href="#ave" width="140" height="105" fill="#C9AC86" style="color:#C9AC86"/></g></svg>
-      <b>O Grande Dia</b>
-    </a>
-    <div class="rod-links"><a href="#sobre">Quem celebra</a><a href="#cerimonias">Cerimônias</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a><a href="#" onclick="return false">@ograndedia</a></div>
-  </div>
   <div class="wrap copy"><span>© 2026 O Grande Dia · Celebrantes de casamento</span><span>Feito com ♥ para o seu sim</span></div>
 </footer>
 
@@ -1169,11 +1198,11 @@ body.modal-on{overflow:hidden}
     setTimeout(() => $('#f1').focus({ preventScroll: true }), 450);
   }
   function fecharModal(){
-    modal.classList.remove('aberto'); querSim.checked = false;
+    modal.classList.remove('aberto');
     body.classList.remove('modal-on'); if (lenisRef && body.classList.contains('pronto')) lenisRef.start();
     setTimeout(() => { modal.hidden = true; }, 450);
   }
-  querSim.addEventListener('change', () => querSim.checked ? abrirModal() : fecharModal());
+  querSim.addEventListener('click', abrirModal);
   modal.querySelectorAll('[data-fechar]').forEach(b => b.addEventListener('click', fecharModal));
   addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) fecharModal(); });
 
@@ -1264,7 +1293,7 @@ body.modal-on{overflow:hidden}
       flyer.style.transform = `translateX(-50%) translateY(${Math.sin(self.scroll()/40)*3}px) scaleX(${self.direction>0?1:-1})`;
       nav.classList.toggle('scrolled', self.scroll() > 40);
       if (!menu.classList.contains('open') && innerWidth > 960) gsap.to(nav, { yPercent: self.direction > 0 && self.scroll() > 300 ? -110 : 0, duration: .45, overwrite: 'auto' });
-      flut.classList.toggle('mostra', self.scroll() > innerHeight*.8);
+      flut.classList.toggle('mostra', self.scroll() > innerHeight*.8 && self.progress < .97);
     }});
 
     // CAPA: fica presa enquanto os pombinhos voam e o título se desmancha
