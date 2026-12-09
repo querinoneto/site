@@ -1114,7 +1114,7 @@ nav.scrolled{background:rgba(255,255,255,.94)}
         <div class="campo"><label for="f3">Data do casamento</label><input id="f3" type="date"></div>
         <div class="campo"><label for="f4">Cidade / local</label><input id="f4"></div>
         <div class="campo"><label for="f5">Tipo de cerimônia</label>
-          <select id="f5" required><option value="" selected disabled>Selecione</option><option>Simbólica</option><option>Ecumênica</option><option>Renovação de votos</option><option>Bilíngue</option><option>Todas as formas de amor</option><option>Ainda não sei</option></select></div>
+          <select id="f5" required><option value="" selected disabled hidden></option><option>Simbólica</option><option>Ecumênica</option><option>Renovação de votos</option><option>Bilíngue</option><option>Todas as formas de amor</option><option>Ainda não sei</option></select></div>
         <div class="campo"><label for="f6">Nº de convidados</label><input id="f6" type="number" min="0" inputmode="numeric"></div>
         <div class="campo full"><label for="f7">WhatsApp</label><input id="f7" type="tel" inputmode="tel"></div>
         <div class="campo full"><label for="f8">Conte um pouco da história de vocês</label><textarea id="f8" rows="3"></textarea></div>
@@ -1369,7 +1369,7 @@ nav.scrolled{background:rgba(255,255,255,.94)}
       $$('.pola').forEach((p, i) => {
         gsap.set(p, { rotation: rot[i], y: i % 2 ? 18 : 0 });
         gsap.from(p, { x: () => gsap.utils.random(-(g ? 420 : 40), g ? 420 : 40), y: () => gsap.utils.random(260, 520), rotation: () => gsap.utils.random(-70, 70), scale: .4, opacity: 0, ease: 'none',
-          scrollTrigger: { trigger: '.polaroides', start: `top ${100 - (i%3)*4}%`, end: 'top 35%', scrub: 1 } });
+          scrollTrigger: { trigger: '.polaroides', start: `top ${100 - (i%3)*4}%`, end: 'top 62%', scrub: 1 } });
       });
       return () => {};
     });
@@ -1378,7 +1378,7 @@ nav.scrolled{background:rgba(255,255,255,.94)}
     function rotaAve(){
       const pos = el => { let x = 0, y = 0, e = el; while (e && e !== sec){ x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x, y }; };
       const cs = getComputedStyle(ave), aw = parseFloat(cs.width) || 84, ah = parseFloat(cs.height) || 63;
-      const pts = polas.map(p => { const o = pos(p); return { x: o.x + p.offsetWidth/2 - aw/2, y: o.y - ah*.55 }; });
+      const pts = polas.map((p, i) => { const o = pos(p); return { x: o.x + p.offsetWidth/2 - aw/2, y: o.y + (i % 2 ? 18 : 0) - ah*.72 }; });
       const ini = { x: -aw - 20, y: pts[0].y - 140 }, fim = { x: sec.offsetWidth + 40, y: pts[pts.length-1].y + 80 };
       return [ini, ...pts, fim];
     }
@@ -1387,7 +1387,7 @@ nav.scrolled{background:rgba(255,255,255,.94)}
       if (tlAve){ tlAve.scrollTrigger.kill(); tlAve.kill(); }
       const r = rotaAve();
       gsap.set(ave, { x: r[0].x, y: r[0].y, scaleX: 1, rotation: 0 });
-      tlAve = gsap.timeline({ scrollTrigger: { trigger: '.polaroides', start: 'top 85%', end: 'bottom 30%', scrub: 1.2 } });
+      tlAve = gsap.timeline({ scrollTrigger: { trigger: '.polaroides', start: 'top 60%', end: 'bottom 35%', scrub: 1.2 } });
       for (let i = 1; i < r.length; i++){
         const vai = r[i].x - r[i-1].x >= 0 ? 1 : -1;
         tlAve.to(ave, { x: r[i].x, scaleX: vai, duration: 1, ease: 'sine.inOut' })
