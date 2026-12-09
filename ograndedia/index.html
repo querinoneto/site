@@ -823,6 +823,9 @@ nav.scrolled{background:rgba(255,255,255,.94)}
 .titulo-img{margin:8px auto 6px;line-height:0;display:flex;justify-content:center}
 .titulo-img img{display:block;width:min(720px,84vw);height:auto}
 @media (max-width:640px){.titulo-img img{width:86vw}.titulo-img{margin-top:2px}}
+/* ---- nome no menu em imagem ---- */
+.brand .brand-nome{display:block;height:30px;width:auto}
+@media (max-width:640px){.brand .brand-nome{height:24px}}
 </style>
 </head>
 <body class="travado">
@@ -912,7 +915,7 @@ nav.scrolled{background:rgba(255,255,255,.94)}
         <use href="#ave" x="70" y="110" width="140" height="105" fill="#C8B8A6" style="color:#C8B8A6"/>
         <g transform="translate(330,110) scale(-1,1)"><use href="#ave" width="140" height="105" fill="#C8B8A6" style="color:#C8B8A6"/></g>
       </svg>
-      <span>O Grande Dia</span>
+      <img class="brand-nome" src="img/titulo.png" alt="O Grande Dia" width="1800" height="379">
     </a>
     <ul class="menu" id="menu">
       <li><a href="#sobre">Quem celebra</a></li>
