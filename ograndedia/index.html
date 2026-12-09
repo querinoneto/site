@@ -625,6 +625,39 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
 .env-corpo{background:var(--bege-200)}
 .menu-mob a:not(.btn),.q button,.cer h3,.pilar h4,.passo h4{color:var(--bege-700)}
 
+/* ---- ajustes de espaçamento e margens ---- */
+#pagina{overflow:hidden;position:relative}
+@supports (overflow:clip){#pagina{overflow:clip}}
+.sec{padding:64px 0}
+#como{padding-top:64px}
+.cerimonias{padding-bottom:64px}
+.sec-head{margin:0 auto 40px}
+.divisor{margin:0 auto 40px}
+.pilares{margin-top:22px}
+.sobre-txt p+p{margin-top:12px}
+.sobre h2{margin:10px 0 16px}
+.envelope{margin:170px auto 0}
+.contato h2{position:relative;z-index:6}
+@media (max-width:640px){
+  .wrap{width:auto;margin-left:24px;margin-right:24px}
+  .sec{padding:48px 0}
+  #como{padding-top:48px}
+  .cerimonias{padding-bottom:48px}
+  .sec-head{margin-bottom:30px}
+  .divisor{margin-bottom:30px}
+  .sobre-grid{gap:28px}
+  .retratos{padding:10px 6px 52px;max-width:340px}
+  .pilares{gap:12px;margin-top:18px}
+  .envelope{margin:140px auto 0;width:min(320px,100%)}
+  .contato-grid{gap:32px}
+  .canais{margin-top:22px}
+  .dep-trilho{padding-left:24px;padding-right:24px;margin:0 -24px}
+  .hero{padding-top:88px;padding-bottom:24px}
+  .hero .sub{padding:0 6px}
+  .lista-cer{gap:12px}
+  .linha-tempo{padding-right:4px}
+}
+
 </style>
 </head>
 <body class="travado">
@@ -730,6 +763,7 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
 </nav>
 
 <!-- ========== Hero ========== -->
+<div id="pagina">
 <header class="hero" id="inicio">
   <canvas id="ceu"></canvas>
   <div class="hero-inner">
@@ -967,6 +1001,8 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
   <div class="wrap copy"><span>© 2026 O Grande Dia · Celebrantes de casamento</span><span>Feito com ♥ para o seu sim</span></div>
 </footer>
 
+</div>
+
 <a class="flutuante" id="flutuante" href="#contato" aria-label="Falar conosco">
   <svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.6c-.5-1.4-3-1.2-3 .7 0 1.5 1.9 2.7 3 3.5 1.1-.8 3-2 3-3.5 0-1.9-2.5-2.1-3-.7z" fill="#FFFFFF"/></svg>
 </a>
@@ -1134,7 +1170,7 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
     }});
 
     // CAPA: fica presa enquanto os pombinhos voam e o título se desmancha
-    const celular = innerWidth <= 640;
+    const celular = innerWidth <= 640, M = celular;
     gsap.timeline({ scrollTrigger: celular
         ? { trigger: '.hero', start: 'top top', end: 'bottom 20%', scrub: .6 }
         : { trigger: '.hero', start: 'top top', end: '+=100%', pin: true, scrub: 1 } })
@@ -1176,10 +1212,10 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
     so.fromTo('.retrato .arco', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out' }, 0)
       .from('.retrato .arco svg', { scale: .3, y: 120, rotation: -30 }, .1)
       .from('.retrato .moldura', { scale: .6, rotation: -12, opacity: 0 }, 0)
-      .from('.retrato.r1', { x: -60, opacity: 0 }, 0)
-      .from('.retrato.r2', { x: 60, opacity: 0 }, .05)
+      .from('.retrato.r1', { x: M ? 0 : -60, y: M ? 40 : 0, opacity: 0 }, 0)
+      .from('.retrato.r2', { x: M ? 0 : 60, y: M ? 40 : 0, opacity: 0 }, .05)
       .from('.retratos .selo', { scale: 0 }, .3)
-      .from('.sobre-txt > p, .sobre-txt > .eyebrow', { x: innerWidth <= 640 ? 40 : 90, opacity: 0, stagger: .1 }, .1)
+      .from('.sobre-txt > p, .sobre-txt > .eyebrow', { x: M ? 0 : 90, y: M ? 30 : 0, opacity: 0, stagger: .1 }, .1)
       .from('.pilar', { y: 60, opacity: 0, stagger: .08 }, .3);
     gsap.to('.retratos .selo', { rotation: 360, ease: 'none', scrollTrigger: { trigger: '.sobre', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.to('.retrato .arco svg', { y: -50, ease: 'none', scrollTrigger: { trigger: '.sobre', start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -1194,7 +1230,7 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
       const g = ctxm.conditions.grande;
       $$('.passo').forEach((p, i) => {
         const tl = gsap.timeline({ scrollTrigger: { trigger: p, start: 'top 88%', end: 'top 55%', scrub: 1 } });
-        tl.from(p.querySelector('.txt'), { x: g ? (i % 2 ? 140 : -140) : 80, opacity: 0, rotation: g ? (i % 2 ? 4 : -4) : 0 }, 0)
+        tl.from(p.querySelector('.txt'), { x: g ? (i % 2 ? 140 : -140) : 0, y: g ? 0 : 30, opacity: 0, rotation: g ? (i % 2 ? 4 : -4) : 0 }, 0)
           .from(p.querySelector('.bola'), { scale: 0, rotation: -180 }, 0)
           .to(p.querySelector('.bola'), { backgroundColor: '#E6D7C4', borderColor: '#D3BC9E', color: '#4A4643' }, .5);
       });
@@ -1203,7 +1239,7 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
       const rot = [-5, 3, -2, 4, -4, 2];
       $$('.pola').forEach((p, i) => {
         gsap.set(p, { rotation: rot[i], y: i % 2 ? 18 : 0 });
-        gsap.from(p, { x: () => gsap.utils.random(-(g ? 420 : 160), g ? 420 : 160), y: () => gsap.utils.random(260, 520), rotation: () => gsap.utils.random(-70, 70), scale: .4, opacity: 0, ease: 'none',
+        gsap.from(p, { x: () => gsap.utils.random(-(g ? 420 : 40), g ? 420 : 40), y: () => gsap.utils.random(260, 520), rotation: () => gsap.utils.random(-70, 70), scale: .4, opacity: 0, ease: 'none',
           scrollTrigger: { trigger: '.polaroides', start: `top ${100 - (i%3)*4}%`, end: 'top 35%', scrub: 1 } });
       });
       return () => {};
@@ -1239,7 +1275,7 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
     gsap.from('.dep-ctrl', { y: 40, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.dep-ctrl', start: 'top 98%', end: 'top 80%', scrub: 1 } });
 
     // DÚVIDAS
-    $$('.q').forEach((q, i) => gsap.from(q, { x: (i % 2 ? 1 : -1) * (innerWidth <= 640 ? 40 : 120), opacity: 0, ease: 'none',
+    $$('.q').forEach((q, i) => gsap.from(q, { x: M ? 0 : (i % 2 ? 1 : -1) * 120, y: M ? 24 : 0, opacity: 0, ease: 'none',
       scrollTrigger: { trigger: q, start: 'top 95%', end: 'top 70%', scrub: 1 } }));
 
     // CONTATO: o envelope abre conforme você desce (e fecha se subir)
@@ -1250,7 +1286,7 @@ footer{background:var(--bege-100);color:var(--texto);border-top:1px solid var(--
       .set('.env-aba', { zIndex: 1 }, .62)
       .set('.carta', { zIndex: 3 }, .62)
       .to('.carta', { yPercent: -62, rotation: -3, duration: .5, ease: 'back.out(1.6)' }, .65);
-    gsap.from('.form', { x: innerWidth <= 640 ? 50 : 160, rotation: innerWidth <= 640 ? 2 : 6, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.contato', start: 'top 80%', end: 'top 25%', scrub: 1 } });
+    gsap.from('.form', { x: M ? 0 : 160, y: M ? 50 : 0, rotation: M ? 0 : 6, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.contato', start: 'top 80%', end: 'top 25%', scrub: 1 } });
     gsap.from('.canal', { y: 60, opacity: 0, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.canais', start: 'top 95%', end: 'top 65%', scrub: 1 } });
 
     // RODAPÉ
