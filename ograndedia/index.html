@@ -1112,9 +1112,6 @@ body.modal-on{overflow:hidden}
       '</span>').join(' ');
   }
   const t = $('#titulo');
-  dividir(t);
-  t.querySelectorAll('.w').forEach(w => { w.style.padding = '.05em 0 .12em'; });
-  $$('h2.display').filter(h => !h.closest('.estatica')).forEach(dividir);
 
   /* ---------- Céu com corações ---------- */
   const cv = $('#ceu'), ctx = cv.getContext('2d');
@@ -1219,16 +1216,11 @@ body.modal-on{overflow:hidden}
   /* ---------- Introdução da capa (fica pausada até o carregamento terminar) ---------- */
   const intro = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' }, onComplete: iniciarRolagem });
   intro
-    .from('#nav', { y: -90, opacity: 0, duration: 1 }, 0.0)
     .from('.heartWrap', { scale: 0, rotation: -25, transformOrigin: '50% 50%', duration: 1.2, ease: 'back.out(2)' }, 0.07)
     .from('.bL', { x: -200, y: -60, rotation: -30, opacity: 0, duration: 1.1, ease: 'back.out(1.5)' }, 0.2)
     .from('.bR', { x: -200, y: -60, rotation: -30, opacity: 0, duration: 1.1, ease: 'back.out(1.5)' }, 0.2)
     .fromTo('.flor', { strokeDashoffset: 600 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, 0.39)
-    .from('.hero .eyebrow', { y: 20, opacity: 0, letterSpacing: '1em', duration: 1.2 }, 0.59)
-    .from('#titulo .l', { yPercent: 120, rotation: 12, duration: .9, stagger: .04, ease: 'power4.out' }, 0.65)
-    .from('.hero .sub', { y: 30, opacity: 0, duration: 1 }, 1.04)
-    .from('.hero .ctas > *', { y: 30, opacity: 0, scale: .9, stagger: .12, duration: .9, ease: 'back.out(2)' }, 1.17)
-    .from('.scroll-hint', { opacity: 0, y: -10, duration: .8 }, 1.43);
+    ;
 
   /* ---------- Carregamento com os pombinhos ---------- */
   const prog = { p: 0 }, pctEl = $('#pct'), rect = $('#enchRect'), lbar = $('#lbar');
@@ -1248,7 +1240,7 @@ body.modal-on{overflow:hidden}
       .to('.lb', { x: 16, rotation: 8, duration: .35, ease: 'power2.inOut' })
       .to('.rb', { x: 16, rotation: 8, duration: .35, ease: 'power2.inOut' }, '<')
       .fromTo('.lmini', { opacity: 0, y: 0, scale: .3, transformOrigin: '50% 50%' }, { opacity: 1, y: -40, scale: 1.4, duration: .45, ease: 'back.out(3)' })
-      .to('.pct, .l-txt, .l-bar', { opacity: 0, y: 20, duration: .4, stagger: .05 }, '<')
+      .to('.pct, .l-txt, .l-bar', { opacity: 0, duration: .4 }, '<')
       .to('.lmini', { opacity: 0, y: -90, duration: .4 })
       .to('.lb', { x: -420, y: -260, rotation: -40, duration: .8, ease: 'power3.in' }, '<-.1')
       .to('.rb', { x: -420, y: -260, rotation: -40, duration: .8, ease: 'power3.in' }, '<')
@@ -1284,21 +1276,13 @@ body.modal-on{overflow:hidden}
       .to('.bR', { x: -340, y: -220, rotation: -35, opacity: 0 }, 0)
       .to('.heartWrap', { scale: 2.6, opacity: 0, transformOrigin: '50% 50%' }, .05)
       .to('.flor', { strokeDashoffset: 600 }, 0)
-      .to('#titulo .l', { y: () => gsap.utils.random(-320, -80), x: () => gsap.utils.random(-120, 120), scale: () => gsap.utils.random(.4, 1.4), opacity: 0, stagger: { each: .025, from: 'center' } }, .08)
-      .to('.hero .eyebrow, .hero .sub, .hero .ctas, .scroll-hint', { y: -80, opacity: 0, stagger: .04 }, 0)
       .to('#ceu', { opacity: .25, scale: 1.2 }, 0);
 
     // Títulos de seção: letras sobem, ornamento se desenha
-    $$('h2.display').filter(h => !h.closest('.estatica')).forEach(h => {
-      gsap.from(h.querySelectorAll('.l'), { yPercent: 115, rotation: 8, stagger: .025, ease: 'none',
-        scrollTrigger: { trigger: h, start: 'top 90%', end: 'top 55%', scrub: 1 } });
-    });
     $$('.sec-head').filter(sh => !sh.closest('.estatica')).forEach(sh => {
       const orn = sh.querySelectorAll('.ornamento path'), ey = sh.querySelector('.eyebrow'), p = sh.querySelector('p:not(.eyebrow)');
       const tl = gsap.timeline({ scrollTrigger: { trigger: sh, start: 'top 90%', end: 'top 45%', scrub: 1 } });
-      if (ey) tl.from(ey, { letterSpacing: '1.2em', opacity: 0 }, 0);
       if (orn.length) tl.fromTo(orn, { strokeDashoffset: 300 }, { strokeDashoffset: 0 }, .1);
-      if (p) tl.from(p, { y: 40, opacity: 0 }, .2);
     });
 
     // Faixas florais deslizam conforme a rolagem
@@ -1320,9 +1304,7 @@ body.modal-on{overflow:hidden}
       .from('.retrato.r1', { x: M ? 0 : -60, y: M ? 40 : 0, opacity: 0 }, 0)
       .from('.retrato.r2', { x: M ? 0 : 60, y: M ? 40 : 0, opacity: 0 }, .05)
       .from('.retratos .selo', { scale: 0 }, .3)
-      .from('.sobre-txt > p, .sobre-txt > .eyebrow', { x: M ? 0 : 90, y: M ? 30 : 0, opacity: 0, stagger: .1 }, .1)
       ;
-    gsap.from('.pilar', { y: 30, opacity: 0, stagger: .08, ease: 'none', scrollTrigger: { trigger: '.pilares', start: 'top 95%', end: 'top 75%', scrub: 1 } });
     gsap.to('.retratos .selo', { rotation: 360, ease: 'none', scrollTrigger: { trigger: '.sobre', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.to('.retrato .arco img', { yPercent: -4, ease: 'none', scrollTrigger: { trigger: '.sobre', start: 'top bottom', end: 'bottom top', scrub: true } });
 
@@ -1336,8 +1318,7 @@ body.modal-on{overflow:hidden}
       const g = ctxm.conditions.grande;
       $$('.passo').forEach((p, i) => {
         const tl = gsap.timeline({ scrollTrigger: { trigger: p, start: 'top 88%', end: 'top 55%', scrub: 1 } });
-        tl.from(p.querySelector('.txt'), { x: g ? (i % 2 ? 140 : -140) : 0, y: g ? 0 : 30, opacity: 0, rotation: g ? (i % 2 ? 4 : -4) : 0 }, 0)
-          .from(p.querySelector('.bola'), { scale: 0, rotation: -180 }, 0)
+        tl.from(p.querySelector('.bola'), { scale: 0, rotation: -180 }, 0)
           .to(p.querySelector('.bola'), { backgroundColor: '#E6D7C4', borderColor: '#D3BC9E', color: '#4A4643' }, .5);
       });
 
@@ -1377,12 +1358,8 @@ body.modal-on{overflow:hidden}
     let rz, larg = innerWidth; addEventListener('resize', () => { if (innerWidth === larg) return; larg = innerWidth; clearTimeout(rz); rz = setTimeout(() => { montarAve(); ScrollTrigger.refresh(); }, 300); });
 
     // DEPOIMENTOS
-    gsap.from('.dep', { y: 120, rotation: (i) => (i % 2 ? 6 : -6), opacity: 0, stagger: .12, ease: 'none', scrollTrigger: { trigger: '.depo', start: 'top 80%', end: 'top 25%', scrub: 1 } });
-    gsap.from('.dep-ctrl', { y: 40, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.dep-ctrl', start: 'top 98%', end: 'top 80%', scrub: 1 } });
 
     // DÚVIDAS
-    $$('.q').forEach((q, i) => gsap.from(q, { x: M ? 0 : (i % 2 ? 1 : -1) * 120, y: M ? 24 : 0, opacity: 0, ease: 'none',
-      scrollTrigger: { trigger: q, start: 'top 95%', end: 'top 70%', scrub: 1 } }));
 
     // CONTATO: o envelope abre conforme você desce (e fecha se subir)
     gsap.timeline({ scrollTrigger: { trigger: '#envelope', start: 'top 90%', end: 'center 40%', scrub: 1 } })
