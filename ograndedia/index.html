@@ -819,6 +819,10 @@ nav.scrolled{background:rgba(255,255,255,.94)}
   .retratos{padding-bottom:70px!important}
   .envelope{margin-top:120px!important}
 }
+/* ---- título da capa em imagem ---- */
+.titulo-img{margin:8px auto 6px;line-height:0;display:flex;justify-content:center}
+.titulo-img img{display:block;width:min(720px,84vw);height:auto}
+@media (max-width:640px){.titulo-img img{width:86vw}.titulo-img{margin-top:2px}}
 </style>
 </head>
 <body class="travado">
@@ -937,7 +941,7 @@ nav.scrolled{background:rgba(255,255,255,.94)}
       <g transform="translate(408,112) scale(-1,1)"><g class="bR"><g class="bobR" style="color:#C8B8A6"><use href="#ave" width="140" height="105" fill="#C8B8A6"/></g></g></g>
     </svg>
     <p class="eyebrow">Celebrantes de casamento</p>
-    <h1 class="titulo display" id="titulo" aria-label="O Grande Dia">O Grande Dia</h1>
+    <h1 class="titulo-img" id="titulo"><img src="img/titulo.png" alt="O Grande Dia" width="1800" height="379" fetchpriority="high"></h1>
     <p class="sub">Cerimônias escritas a quatro mãos — com a sua história, as suas palavras e aquele silêncio bonito antes do beijo.</p>
     <div class="ctas">
       <a href="#contato" class="btn cheio">Verificar minha data <svg><use href="#seta"/></svg></a>
