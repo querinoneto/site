@@ -794,6 +794,35 @@ nav.scrolled{background:rgba(255,255,255,.94)}
 /* ---- carregamento: contorno no mesmo tom do coração ---- */
 .l-logo .contorno{stroke:var(--bege-200)!important}
 .l-logo .enche{fill:var(--bege-200)!important}
+/* ---- ícones no como funciona ---- */
+.passo .bola svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.passo .bola svg{width:22px;height:22px}}
+
+/* ---- botões sem degradê ---- */
+.btn.cheio,.btn.cheio::before{background:#E6DED4!important;background-image:none!important}
+.btn.cheio::before{background:#DCD2C6!important}
+.btn.cheio{box-shadow:none!important;color:#3F3B37!important}
+.flutuante{background:#E6DED4!important;background-image:none!important}
+.sim-seta{background:#E6DED4!important;background-image:none!important}
+
+/* ---- menos espaço entre as seções ---- */
+.sec{padding:36px 0!important}
+#como{padding-top:36px!important}
+.cerimonias{padding-bottom:36px!important}
+.sec-head{margin:0 auto 28px!important}
+.divisor{margin:0 auto 24px!important}
+.sec-head h2{margin:6px 0 10px!important}
+.hero{padding-bottom:60px}
+@media (max-width:640px){
+  .sec{padding:28px 0!important}
+  #como{padding-top:28px!important}
+  .cerimonias{padding-bottom:28px!important}
+  .sec-head{margin-bottom:22px!important}
+  .divisor{margin-bottom:18px!important}
+  .hero{padding-bottom:24px}
+  .retratos{padding-bottom:70px!important}
+  .envelope{margin-top:120px!important}
+}
 </style>
 </head>
 <body class="travado">
@@ -1005,12 +1034,12 @@ nav.scrolled{background:rgba(255,255,255,.94)}
     <div class="linha-tempo" id="linhaTempo">
       <svg class="trilho" preserveAspectRatio="none" viewBox="0 0 60 1000"><path class="base" d="M30,0 L30,1000"/><path class="cheia" id="trilhoCheio" d="M30,0 L30,1000"/></svg>
       <svg class="ave-trilho" id="aveTrilho" viewBox="0 0 200 150" style="color:#C8B8A6"><use href="#ave" transform="rotate(90 100 75)"/></svg>
-      <div class="passo"><div class="txt"><h4>Primeira conversa</h4><p>Vocês contam a data, o local e o sonho. Nós confirmamos a disponibilidade e explicamos tudo, sem compromisso.</p></div><div class="bola">1</div></div>
-      <div class="passo"><div class="txt"><h4>Reserva da data</h4><p>Proposta enviada, contrato assinado e a data fica guardada só para vocês.</p></div><div class="bola">2</div></div>
-      <div class="passo"><div class="txt"><h4>Entrevista do casal</h4><p>Um encontro (presencial ou on-line) para ouvir a história de vocês, com questionário afetivo para cada um.</p></div><div class="bola">3</div></div>
-      <div class="passo"><div class="txt"><h4>Roteiro sob medida</h4><p>Escrevemos a cerimônia e enviamos para vocês aprovarem. Ajustes quantos forem necessários.</p></div><div class="bola">4</div></div>
-      <div class="passo"><div class="txt"><h4>Ensaio e alinhamento</h4><p>Ensaio com cortejo e padrinhos, e alinhamento com cerimonial, música e fotografia.</p></div><div class="bola">5</div></div>
-      <div class="passo"><div class="txt"><h4>O grande dia</h4><p>Chegamos cedo, cuidamos de cada detalhe e conduzimos a cerimônia. Vocês só precisam dizer “sim”.</p></div><div class="bola">♥</div></div>
+      <div class="passo"><div class="txt"><h4>Primeira conversa</h4><p>Vocês contam a data, o local e o sonho. Nós confirmamos a disponibilidade e explicamos tudo, sem compromisso.</p></div><div class="bola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></div></div>
+      <div class="passo"><div class="txt"><h4>Reserva da data</h4><p>Proposta enviada, contrato assinado e a data fica guardada só para vocês.</p></div><div class="bola"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 13.2c-.6-1.4-3-1.2-3 .6 0 1.4 1.8 2.5 3 3.3 1.2-.8 3-1.9 3-3.3 0-1.8-2.4-2-3-.6z"/></svg></div></div>
+      <div class="passo"><div class="txt"><h4>Entrevista do casal</h4><p>Um encontro (presencial ou on-line) para ouvir a história de vocês, com questionário afetivo para cada um.</p></div><div class="bola"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M13 14.6c.9-.4 1.9-.6 3-.6 2.7 0 4.6 1.8 5 5"/></svg></div></div>
+      <div class="passo"><div class="txt"><h4>Roteiro sob medida</h4><p>Escrevemos a cerimônia e enviamos para vocês aprovarem. Ajustes quantos forem necessários.</p></div><div class="bola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/></svg></div></div>
+      <div class="passo"><div class="txt"><h4>Ensaio e alinhamento</h4><p>Ensaio com cortejo e padrinhos, e alinhamento com cerimonial, música e fotografia.</p></div><div class="bola"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 10l1.5 1.5 3-3M8.5 15.5l1.5 1.5 3-3M15 10.5h1M15 16h1"/></svg></div></div>
+      <div class="passo"><div class="txt"><h4>O grande dia</h4><p>Chegamos cedo, cuidamos de cada detalhe e conduzimos a cerimônia. Vocês só precisam dizer “sim”.</p></div><div class="bola"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 3l-1.5 2.5h3z"/></svg></div></div>
     </div>
   </div>
 </section>
