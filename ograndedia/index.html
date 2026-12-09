@@ -775,6 +775,22 @@ footer{background:var(--fundo-alt)}
 /* ---- fundo branco ---- */
 nav.scrolled{background:rgba(255,255,255,.94)}
 .cerimonias,.depo,.contato,footer{background:#FFFFFF}
+/* ---- cerimônias compactas ---- */
+.lista-cer{gap:12px;max-width:760px}
+.cer{grid-template-columns:64px 1fr;gap:18px;padding:18px 22px;border-radius:18px}
+.cer-ico{width:64px;height:64px}
+.cer-ico svg{width:36px;height:36px}
+.cer h3{font-size:clamp(1.3rem,2.6vw,1.6rem);margin:0 0 4px}
+.cer p{font-size:.95rem;line-height:1.55}
+.cer ul{margin-top:10px;gap:6px}
+.cer li{font-size:.7rem;padding:4px 10px}
+@media (max-width:640px){
+  .cer{grid-template-columns:48px 1fr;gap:14px;padding:16px;align-items:start}
+  .cer-ico{width:48px;height:48px}
+  .cer-ico svg{width:28px;height:28px}
+}
+/* ---- dúvidas sem negrito ---- */
+.q button{font-weight:400!important}
 </style>
 </head>
 <body class="travado">
@@ -952,23 +968,23 @@ nav.scrolled{background:rgba(255,255,255,.94)}
     <div class="lista-cer">
       <article class="cer">
         <div class="cer-ico"><svg viewBox="0 0 84 84"><circle cx="32" cy="48" r="18"/><circle cx="52" cy="48" r="18"/><path d="M42 20l-5-8h10z"/></svg></div>
-        <div class="cer-txt"><span class="num">01</span><h3 class="display">Simbólica</h3><p>Uma cerimônia afetiva, sem amarras religiosas, centrada na história do casal.</p><ul><li>Roteiro autoral</li><li>Leitura de votos</li><li>Rituais simbólicos à escolha</li></ul></div>
+        <div class="cer-txt"><h3 class="display">Simbólica</h3><p>Uma cerimônia afetiva, sem amarras religiosas, centrada na história do casal.</p><ul><li>Roteiro autoral</li><li>Leitura de votos</li><li>Rituais simbólicos à escolha</li></ul></div>
       </article>
       <article class="cer">
         <div class="cer-ico"><svg viewBox="0 0 84 84"><path d="M42 10v64M26 30h32"/><path d="M20 74h44"/></svg></div>
-        <div class="cer-txt"><span class="num">02</span><h3 class="display">Ecumênica</h3><p>Para famílias de crenças diferentes que querem fé e espiritualidade sem excluir ninguém.</p><ul><li>Bênçãos e leituras</li><li>Respeito a todas as tradições</li><li>Momento de oração opcional</li></ul></div>
+        <div class="cer-txt"><h3 class="display">Ecumênica</h3><p>Para famílias de crenças diferentes que querem fé e espiritualidade sem excluir ninguém.</p><ul><li>Bênçãos e leituras</li><li>Respeito a todas as tradições</li><li>Momento de oração opcional</li></ul></div>
       </article>
       <article class="cer">
         <div class="cer-ico"><svg viewBox="0 0 84 84"><path d="M42 26C38 14 18 16 18 32c0 14 16 24 24 30 8-6 24-16 24-30 0-16-20-18-24-6z"/><path d="M14 70h56"/></svg></div>
-        <div class="cer-txt"><span class="num">03</span><h3 class="display">Renovação de votos</h3><p>Bodas, recomeços ou só vontade de dizer tudo de novo — agora com filhos e netos assistindo.</p><ul><li>Linha do tempo do casal</li><li>Participação da família</li><li>Novos votos</li></ul></div>
+        <div class="cer-txt"><h3 class="display">Renovação de votos</h3><p>Bodas, recomeços ou só vontade de dizer tudo de novo — agora com filhos e netos assistindo.</p><ul><li>Linha do tempo do casal</li><li>Participação da família</li><li>Novos votos</li></ul></div>
       </article>
       <article class="cer">
         <div class="cer-ico"><svg viewBox="0 0 84 84"><path d="M14 22h36v24H30l-10 8v-8h-6z"/><path d="M56 34h14v22h-6v8l-10-8H40v-6"/></svg></div>
-        <div class="cer-txt"><span class="num">04</span><h3 class="display">Bilíngue</h3><p>Para casais e convidados de países diferentes: todo mundo entende e todo mundo se emociona.</p><ul><li>Roteiro em dois idiomas</li><li>Votos traduzidos</li><li>Material impresso para convidados</li></ul></div>
+        <div class="cer-txt"><h3 class="display">Bilíngue</h3><p>Para casais e convidados de países diferentes: todo mundo entende e todo mundo se emociona.</p><ul><li>Roteiro em dois idiomas</li><li>Votos traduzidos</li><li>Material impresso para convidados</li></ul></div>
       </article>
       <article class="cer">
         <div class="cer-ico"><svg viewBox="0 0 84 84"><path d="M30 30C27 21 12 22 12 34c0 10 12 18 18 22 6-4 18-12 18-22 0-12-15-13-18-4z"/><path d="M54 30c-3-9-18-8-18 4 0 10 12 18 18 22 6-4 18-12 18-22 0-12-15-13-18-4z"/></svg></div>
-        <div class="cer-txt"><span class="num">05</span><h3 class="display">Todas as formas de amor</h3><p>Celebramos todos os casais, com linguagem inclusiva e um roteiro que respeita quem vocês são.</p><ul><li>Linguagem inclusiva</li><li>Rituais personalizados</li><li>Acolhimento das famílias</li></ul></div>
+        <div class="cer-txt"><h3 class="display">Todas as formas de amor</h3><p>Celebramos todos os casais, com linguagem inclusiva e um roteiro que respeita quem vocês são.</p><ul><li>Linguagem inclusiva</li><li>Rituais personalizados</li><li>Acolhimento das famílias</li></ul></div>
       </article>
     </div>
   </div>
