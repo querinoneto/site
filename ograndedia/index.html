@@ -826,6 +826,44 @@ nav.scrolled{background:rgba(255,255,255,.94)}
 /* ---- nome no menu em imagem ---- */
 .brand .brand-nome{display:block;height:30px;width:auto}
 @media (max-width:640px){.brand .brand-nome{height:24px}}
+/* ================= AJUSTES SÓ NO COMPUTADOR ================= */
+.so-desktop{display:none}
+@media (min-width:641px){
+  nav{transform:none!important}
+  .scroll-hint{display:none}
+  /* pilares numa faixa própria, lado a lado */
+  .so-desktop{display:flex}
+  .pilares-wrap{margin-top:48px}
+  .pilares-wrap .pilares{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0}
+  .pilares-wrap .pilar{padding:22px 20px}
+  /* como funciona mais compacto */
+  .passo{margin-bottom:26px!important;grid-template-columns:1fr 76px 1fr}
+  .passo h4{font-size:1.45rem;margin-bottom:2px}
+  .passo p{font-size:1rem;line-height:1.5;max-width:380px}
+  .passo:nth-child(odd) .txt p{margin-left:auto}
+  .linha-tempo{max-width:820px}
+  .passo .txt,.passo .bola{grid-row:1}
+  /* momentos: 3 em cima, 3 embaixo */
+  .polaroides{max-width:760px;margin:0 auto;gap:30px}
+  .pola{width:220px}
+  /* simulação em destaque */
+  .sim-btn{padding:22px 26px 22px 22px;border-width:2px;background:#F6F3EF;border-color:#E2DAD0;margin-top:14px}
+  .sim-btn:hover{background:#EEE9E2}
+  .sim-logo{width:84px;height:84px;background:#FFFFFF}
+  .sim-logo svg{width:66px;height:50px}
+  .sim-txt b{font-size:1.3rem}
+  .sim-txt small{font-size:.92rem;margin-top:2px}
+  .sim-seta{width:52px;height:52px}
+  .sim-seta svg{width:20px;height:20px}
+  .contato-acoes{max-width:480px}
+}
+@media (min-width:641px) and (max-width:960px){
+  .pilares-wrap .pilares{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .pilares-wrap{margin-top:14px}
+  .pilares-wrap .pilares{margin-top:0}
+}
 </style>
 </head>
 <body class="travado">
@@ -951,7 +989,6 @@ nav.scrolled{background:rgba(255,255,255,.94)}
       <a href="#cerimonias" class="btn">Conhecer as cerimônias</a>
     </div>
   </div>
-  <div class="scroll-hint">role<i></i></div>
 </header>
 
 <!-- ========== Quem celebra ========== -->
@@ -981,12 +1018,15 @@ nav.scrolled{background:rgba(255,255,255,.94)}
       <h2 class="display reveal d1">Uma cerimônia que soa como vocês</h2>
       <p class="reveal d2">Cada casal chega com uma história diferente — o primeiro encontro desajeitado, a viagem que deu errado e virou piada, a avó que sempre soube. Somos dois celebrantes, e o nosso trabalho é escutar tudo isso e transformar em palavra dita no altar.</p>
       <p class="reveal d3">Conduzimos a cerimônia do começo ao fim: do roteiro ao ensaio, da entrada do cortejo à saída sob a chuva de pétalas. Vocês só precisam estar presentes, de verdade, no momento mais importante.</p>
-      <div class="pilares">
-        <div class="pilar reveal d2"><h4>Escuta</h4><p>Uma entrevista sem pressa para conhecer o casal.</p></div>
-        <div class="pilar reveal d3"><h4>Roteiro sob medida</h4><p>Texto original, nada de cerimônia de prateleira.</p></div>
-        <div class="pilar reveal d4"><h4>Palavra afetiva</h4><p>Leveza, emoção e o tom certo para cada família.</p></div>
-        <div class="pilar reveal d5"><h4>Tranquilidade</h4><p>Ensaio, alinhamento com fornecedores e plano B.</p></div>
-      </div>
+    </div>
+  </div>
+  <div class="wrap pilares-wrap">
+    <div class="divisor so-desktop" aria-hidden="true"><span></span><svg viewBox="0 0 200 180"><use href="#coracao"/></svg><span></span></div>
+    <div class="pilares">
+      <div class="pilar reveal d2"><h4>Escuta</h4><p>Uma entrevista sem pressa para conhecer o casal.</p></div>
+      <div class="pilar reveal d3"><h4>Roteiro sob medida</h4><p>Texto original, nada de cerimônia de prateleira.</p></div>
+      <div class="pilar reveal d4"><h4>Palavra afetiva</h4><p>Leveza, emoção e o tom certo para cada família.</p></div>
+      <div class="pilar reveal d5"><h4>Tranquilidade</h4><p>Ensaio, alinhamento com fornecedores e plano B.</p></div>
     </div>
   </div>
 </section>
@@ -1275,7 +1315,7 @@ nav.scrolled{background:rgba(255,255,255,.94)}
     e.target.style.display='none'; $('#obrigado').classList.add('mostra'); explosao(innerWidth/2, innerHeight/2);
     window.ScrollTrigger && ScrollTrigger.refresh();
   });
-  if (matchMedia('(pointer:fine)').matches && !reduz){
+  if (false){
     let ult=0; addEventListener('mousemove', e => { const n=performance.now(); if(n-ult<70) return; ult=n;
       const el=document.createElement('div'); el.className='rastro'; el.innerHTML=svgC; el.style.left=e.clientX+'px'; el.style.top=e.clientY+'px'; el.style.opacity=.35; body.appendChild(el); setTimeout(()=>el.remove(),1000); });
   }
@@ -1355,15 +1395,13 @@ nav.scrolled{background:rgba(255,255,255,.94)}
       const p = self.progress; bar.style.width = p*100 + '%'; flyer.style.left = p*100 + '%';
       flyer.style.transform = `translateX(-50%) translateY(${Math.sin(self.scroll()/40)*3}px) scaleX(${self.direction>0?1:-1})`;
       nav.classList.toggle('scrolled', self.scroll() > 40);
-      if (!menu.classList.contains('open') && innerWidth > 960) gsap.to(nav, { yPercent: self.direction > 0 && self.scroll() > 300 ? -110 : 0, duration: .45, overwrite: 'auto' });
+      
       flut.classList.toggle('mostra', self.scroll() > innerHeight*.8 && self.progress < .97);
     }});
 
     // CAPA: fica presa enquanto os pombinhos voam e o título se desmancha
     const celular = innerWidth <= 640, M = celular;
-    gsap.timeline({ scrollTrigger: celular
-        ? { trigger: '.hero', start: 'top top', end: 'bottom 20%', scrub: .6 }
-        : { trigger: '.hero', start: 'top top', end: '+=100%', pin: true, scrub: 1 } })
+    if (celular) gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 20%', scrub: .6 } })
       .to('.logo-hero', { scale: 1.3, y: -30, ease: 'none' }, 0)
       .to('.bL', { x: -340, y: -220, rotation: -35, opacity: 0 }, 0)
       .to('.bR', { x: -340, y: -220, rotation: -35, opacity: 0 }, 0)
@@ -1455,7 +1493,9 @@ nav.scrolled{background:rgba(255,255,255,.94)}
     // DÚVIDAS
 
     // CONTATO: o envelope abre conforme você desce (e fecha se subir)
-    gsap.timeline({ scrollTrigger: { trigger: '#envelope', start: 'top 90%', end: 'center 40%', scrub: 1 } })
+    gsap.timeline({ scrollTrigger: celular
+        ? { trigger: '#envelope', start: 'top 90%', end: 'center 40%', scrub: 1 }
+        : { trigger: '#envelope', start: 'top 85%', toggleActions: 'play none none reverse' }, defaults: celular ? {} : { duration: .6 } })
       .from('#envelope', { y: 120, rotation: -8, scale: .85 }, 0)
       .to('.selo-cera', { scale: 1.8, opacity: 0, duration: .3 }, .2)
       .to('.env-aba', { rotationX: 180, duration: .5 }, .3)
